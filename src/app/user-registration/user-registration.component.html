@@ -1,0 +1,128 @@
+<div class="container-fluid py-5">
+  <div class="row">
+    <!-- SECTION GAUCHE: FORMULAIRE -->
+    <div class="col-lg-6 border-end">
+      <div class="px-4">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Créer un utilisateur</h3>
+          </div>
+          <div class="card-body p-4">
+            <!-- Message de succès -->
+            <div *ngIf="submitStatus === 'success'" class="alert alert-success d-flex align-items-center" role="alert">
+              <i class="bi bi-check-circle me-2"></i>
+              <div>Utilisateur créé avec succès!</div>
+            </div>
+
+            <!-- Message d'erreur -->
+            <div *ngIf="submitStatus === 'error'" class="alert alert-danger d-flex align-items-center" role="alert">
+              <i class="bi bi-exclamation-circle me-2"></i>
+              <div>Une erreur est survenue. Veuillez réessayer.</div>
+            </div>
+
+            <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+              <!-- Nom d'utilisateur -->
+              <div class="mb-3">
+                <label for="firstname" class="form-label">Prenom</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [class.is-invalid]="registrationForm.get('firstname')?.invalid && registrationForm.get('firstname')?.touched"
+                  id="firstname"
+                  formControlName="firstname"
+                  placeholder="Entrez votre prenom"
+                />
+                <div class="invalid-feedback" *ngIf="registrationForm.get('firstname')?.invalid && registrationForm.get('v')?.touched">
+                  {{ getErrorMessage('firstname') }}
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="lastname" class="form-label">Nom</label>
+                <input
+                  class="form-control"
+                  [class.is-invalid]="registrationForm.get('lastname')?.invalid && registrationForm.get('lastname')?.touched"
+                  id="lastname"
+                  formControlName="lastname"
+                />
+                <div class="invalid-feedback" *ngIf="registrationForm.get('lastname')?.invalid && registrationForm.get('lastname')?.touched">
+                  {{ getErrorMessage('lastname') }}
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="address" class="form-label">Adresse</label>
+                <input
+                  class="form-control"
+                  [class.is-invalid]="registrationForm.get('address')?.invalid && registrationForm.get('address')?.touched"
+                  id="lastnaddressame"
+                  formControlName="address"
+                />
+                <div class="invalid-feedback" *ngIf="registrationForm.get('address')?.invalid && registrationForm.get('address')?.touched">
+                  {{ getErrorMessage('address') }}
+                </div>
+              </div>
+
+              <!-- Bouton de soumission -->
+              <div class="d-grid">
+                <button
+                  type="submit"
+                  class="btn btn-primary btn-lg"
+                  [disabled]="isSubmitting"
+                >
+                  <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  {{ isSubmitting ? 'Création en cours...' : 'Créer mon compte' }}
+                </button>
+              </div>
+            </form>
+
+            <div class="text-center mt-3">
+              <small class="text-muted">
+                Vous avez déjà un compte? <a href="#" class="text-decoration-none">Se connecter</a>
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION DROITE: APERÇU DES DONNÉES -->
+    <div class="col-lg-6">
+      <div class="px-4">
+        <div class="card shadow-sm">
+          <div class="card-header bg-secondary text-white">
+            <h3 class="mb-0">Aperçu des données</h3>
+          </div>
+          <div class="card-body p-4">
+
+            <div >
+
+              <hr class="my-4">
+
+              <h5 class="mb-3 text-success">Résumé :</h5>
+              <div class="table-responsive">
+                <table class="table table-sm table-hover">
+                  <tbody>
+
+                  <tr>
+                    <th>Prénom</th>
+                    <td>{{ createdUser?.firstname }}</td>
+                  </tr>
+                  <tr>
+                    <th>Nom</th>
+                    <td>{{ createdUser?.lastname }}</td>
+                  </tr>
+                  <tr>
+                    <th>Adresse</th>
+                    <td>{{ createdUser?.address }}</td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

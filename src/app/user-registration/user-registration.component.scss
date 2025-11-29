@@ -1,0 +1,41 @@
+.card {
+  border: none;
+  border-radius: 10px;
+}
+
+.card-header {
+  border-radius: 10px 10px 0 0 !important;
+  padding: 1.5rem;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.invalid-feedback {
+  display: block;
+}
+
+.border-end {
+  border-right: 2px solid #e9ecef !important;
+}
+
+pre {
+  max-height: 400px;
+  overflow-y: auto;
+  font-size: 0.875rem;
+}
+
+pre code {
+  color: #212529;
+}
+
+@media (max-width: 991px) {
+  .border-end {
+    border-right: none !important;
+    border-bottom: 2px solid #e9ecef !important;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+  }
+}
